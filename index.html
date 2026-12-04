@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模組化股票量化分析面板 | GitHub Pages Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Step 1 & 7: Import Map 集中管理外部套件，升級或抽換套件只需改此處 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "echarts": "https://esm.sh/echarts@5.5.1",
+      "jspdf": "https://esm.sh/jspdf@2.5.2",
+      "html2canvas": "https://esm.sh/html2canvas@1.4.1",
+      "pptxgenjs": "https://esm.sh/pptxgenjs@3.12.0",
+      "docx": "https://esm.sh/docx@8.5.0"
+    }
+  }
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- 頂部工具列：資料更新 (Step 2) 與 報表匯出 (Step 6 & 7) -->
+  <header class="bg-slate-900 text-white px-6 py-3 shadow-md sticky top-0 z-20">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-lg font-bold tracking-wide">QuantBoard</span>
+        <span class="text-xs px-2 py-0.5 rounded bg-indigo-600 text-indigo-100">模組化股票分析面板</span>
+      </div>
+
+      <!-- 資料選擇與更新控制 -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <select id="stock-selector" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-white"></select>
+        <button id="btn-refresh-data" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded transition">
+          重新載入資料
+        </button>
+        <label class="bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded cursor-pointer transition">
+          匯入 CSV
+          <input id="csv-upload-input" type="file" accept=".csv" class="hidden" />
+        </label>
+        <button id="btn-add-panel" class="bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded transition">
+          + 新增分析面板
+        </button>
+      </div>
+
+      <!-- 動態生成的匯出按鈕區 (PDF / PPTX / Word) -->
+      <div id="export-toolbar" class="flex items-center gap-2 text-xs"></div>
+    </div>
+  </header>
+
+  <!-- 狀態資訊列 -->
+  <div class="bg-white border-b border-slate-200 px-6 py-2 text-xs text-slate-600">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div id="stock-status-bar">載入股票資料中...</div>
+      <div id="export-status-bar" class="text-indigo-600 font-medium"></div>
+    </div>
+  </div>
+
+  <!-- 主工作區：左側集中參數模組 (Step 5) + 右側獨立分析面板區 (Step 3 & 6) -->
+  <div class="max-w-[1600px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4">
+    <aside id="param-hub-root" class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 p-4 h-fit lg:sticky lg:top-20 max-h-[calc(100vh-6rem)] overflow-y-auto"></aside>
+    <main id="dashboard-root" class="lg:col-span-9 grid grid-cols-1 xl:grid-cols-2 gap-4 content-start"></main>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
